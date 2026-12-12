@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tecendo Histórias</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=Newsreader:ital,wght@0,400;1,400&display=swap">
+<style>
+:root{--bg:#F6F3EE;--surface:#E5E1DB;--ink:#4A0D14;--muted:#6E5558;--line:#D6D0C8;--c1:#E0453A;--c2:#7A1420;--c3:#9A9690;--c4:#B3140F;
+--serif:'Newsreader',Georgia,serif;--sans:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1E1112;--surface:#2E1A1C;--ink:#F6F3EE;--muted:#BDB3B0;--line:#4A2E30;--c1:#E8524A;--c2:#C0303A;--c3:#A6A29D;--c4:#C4161C;color-scheme:dark}}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--serif);font-size:1.125rem;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--c4);outline-offset:3px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:var(--ink);color:var(--bg);padding:8px 12px;z-index:30}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;gap:6px;padding:10px 20px;overflow-x:auto;font-family:var(--sans);font-size:.95rem}
+.brand{font-weight:700;margin-right:auto;white-space:nowrap;text-decoration:none;font-size:1.05rem;padding-right:16px}
+nav a.l{padding:6px 12px;border-radius:99px;text-decoration:none;white-space:nowrap;color:var(--muted)}
+nav a.l:hover{color:var(--ink)}
+nav a.l[aria-current="page"]{background:var(--ink);color:var(--bg)}
+.view{display:none}.view.on{display:block}
+.btn{display:inline-block;font-family:var(--sans);font-weight:700;background:var(--ink);color:var(--bg);padding:14px 26px;border-radius:99px;text-decoration:none}
+.btn:hover{background:var(--c4);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.btn.ghost:hover{background:var(--ink);color:var(--bg)}
+.wrap{max-width:720px;margin:0 auto;padding:56px 24px 80px}
+.wide{max-width:1080px;margin:0 auto;padding:56px 24px 80px}
+h2{font-family:var(--sans);font-size:clamp(1.7rem,4vw,2.5rem);line-height:1.15;margin:0 0 18px;letter-spacing:-.01em}
+h3{font-family:var(--sans);font-size:1.3rem;margin:32px 0 8px}
+.byline{font-family:var(--sans);color:var(--muted);font-size:.95rem;border-bottom:1px solid var(--line);padding-bottom:20px;margin-bottom:32px}
+.block-title{font-family:var(--sans);font-size:1.5rem;margin:56px 0 14px;padding-left:16px;border-left:6px solid var(--c1)}
+.block-title.b2{border-color:var(--c2)}.block-title.b3{border-color:var(--c3)}.block-title.b4{border-color:var(--c4)}
+figure{margin:32px 0}
+figcaption{font-family:var(--sans);font-size:.88rem;color:var(--muted);margin-top:8px}
+blockquote{margin:40px 0;padding:0 0 0 20px;border-left:4px solid var(--c2);font-size:1.6rem;line-height:1.35;font-style:italic}
+blockquote cite{display:block;font:normal .9rem var(--sans);color:var(--muted);margin-top:8px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin:28px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;margin-top:32px}
+.grid figure{margin:0}
+.video-frame{max-width: 350px;aspect-ratio:9/16;margin: 0 auto;background:var(--surface)}.video-frame iframe{width:100%;height:100%;border:0;display: block;}
+.scenes{padding:0;list-style:none;font-family:var(--sans);font-size:1rem;line-height:1.55}
+.scenes li{padding:14px 0;border-top:1px solid var(--line)}.scenes b{display:block}
+.ft{border-top:1px solid var(--line);padding:28px 24px;font-family:var(--sans);font-size:.9rem;color:var(--muted);text-align:center}
+.tbar{display:flex;gap:8px;align-items:center;margin-left:8px}
+.tbar button{font:inherit;background:none;border:1px solid var(--line);color:var(--ink);border-radius:99px;padding:5px 11px;cursor:pointer}
+.grid img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+figure img{width:100%;display:block}
+.foto-v img{display:block;width:100%;max-width:340px;height:auto;margin:0 auto}.foto-v figcaption{max-width:340px;margin-left:auto;margin-right:auto}
+.capa{position:relative;height:calc(100svh - 58px - env(safe-area-inset-top,0px));min-height:420px;overflow:hidden;background:#D9C7A8}
+.capa img{position:relative;display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+.capa-btns{position:absolute;left:0;right:0;bottom:clamp(16px,5vh,48px);z-index:2;display:flex;flex-wrap:wrap;gap:12px;justify-content:center;padding:0 16px}
+.capa-btns .btn{background:#B3140F;color:#fff;margin:0}.capa-btns .btn.ghost{background:rgba(255,255,255,.94);color:#4A0D14;border:0;margin:0}
+.capa-btns .btn:hover,.capa-btns .btn.ghost:hover{background:#4A0D14;color:#fff}
+.wrap p,.wide p{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+.wrap p.kicker,.wrap p.byline,.wide p.kicker,.wrap p.note{text-align:left;hyphens:manual}
+@media (max-aspect-ratio:4/3){.capa::before{display:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Pular para o conteúdo</a>
+<header>
+<nav aria-label="Menu principal">
+<a class="brand" href="#inicio">Tecendo Histórias</a>
+<a class="l" href="#inicio" data-v="inicio">INÍCIO</a>
+<a class="l" href="#reportagem" data-v="reportagem">REPORTAGEM</a>
+<a class="l" href="#editorial" data-v="editorial">EDITORIAL FOTOGRÁFICO</a>
+<a class="l" href="#video" data-v="video">VÍDEO</a>
+<a class="l" href="#sobre-projeto" data-v="sobre-projeto">SOBRE O PROJETO</a>
+<a class="l" href="#sobre-autora" data-v="sobre-autora">SOBRE A AUTORA</a>
+<span class="tbar"><button id="aMais" aria-label="Aumentar texto">A+</button><button id="aMenos" aria-label="Diminuir texto">A−</button></span>
+</nav>
+</header>
+<main id="main">
+
+<section class="view" id="v-inicio" aria-label="Início">
+<div class="capa"><picture><source media="(max-aspect-ratio:4/3)" srcset="./img/capa_celular.jpeg"><img src="./img/capa_computador.jpeg" alt="Colagem de papéis rasgados, tecidos e palha com retratos de pessoas vestindo moda autoral pernambucana e o título Tecendo Histórias"></picture>
+<div class="capa-btns"><a class="btn" href="#reportagem">Comece a leitura</a><a class="btn ghost" href="#video">Assistir ao vídeo</a></div></div>
+</section>
+
+<section class="view" id="v-reportagem" aria-label="Reportagem">
+<article class="wrap">
+<h2 style="font-size:clamp(1.5rem,5vw,3.2rem)">Identidade cultural e moda contemporânea em Pernambuco</h2>
+<p style="font-size: 1.1rem;">Da memória à criação: como estilistas pernambucanos ressignificam referências culturais e constroem uma identidade própria na moda autoral contemporânea.</p>
+<p class="byline">Por <b>Beatriz Paz</b></p>
+<div class="links"><a class="btn ghost" style="margin:0" href="#editorial">Ver o editorial fotográfico</a><a class="btn ghost" style="margin:0" href="#video">Assistir ao vídeo</a></div>
+
+<h3 class="block-title"> CULTURA, MEMÓRIA E IDENTIDADE - QUANDO A MODA TAMBÉM CONTA HISTÓRIAS</h3>
+<p>Vestir também é comunicar. Existem histórias que não precisam ser contadas em palavras. Elas se revelam em texturas, cores, formas, traços e pequenos detalhes. Em Pernambuco, algumas dessas histórias também são costuradas. Uma identidade que encontra na moda um espaço para se expressar, preservar memórias e, sobretudo, se reinventar.</p>
+<p>A moda como arte reflete sua dimensão econômica. Segundo o Observatório Setorial Territorial do Sebrae, o PIB do setor da moda no Brasil em 2024 alcançou R$281,72 Bilhões. Portanto, embora os números falem da moda como um todo, e não exclusivamente da moda autoral, explica a dimensão da sua relevância no mercado, que vem cada vez mais encontrando espaço.</p>
+<p>Toda cultura deixa marcas! Em território pernambucano, as referências culturais atravessam o processo criativo de artistas, que por muitas vezes encontram nas próprias vivências, inspirações para desenvolver suas coleções. A escolha de elementos regionais não representa apenas uma decisão estética ou profissional, mas também uma expressão de pertencimento. São influências que dialogam com a trajetória de cada criador, suas experiências e sua formação.</p>
+<p>O Fazer Manual, a costura e o contato com os tecidos fazem parte dessa construção histórica. Para muitos estilistas, essa trajetória começa ainda na infância, seja elas pela convivência familiar, pela observação ou pelo aprendizado de técnicas artesanais. A escolha de trazer referências que dialogassem com o estado em que vive e suas simbologias para as coleções não surge apenas como uma decisão estética ou profissional, mas também como uma expressão de pertencimento. São citações de um território que faz parte de suas experiências e formação.</p>
+<p>Nesse contexto, criar também significa interpretar. O desafio está em traduzir uma referência cultural sem necessariamente reproduzi-la de maneira literal, transportando-os para uma linguagem conectada à contemporaneidade.</p> 
+<figure class="foto-v"><img src="./img/colagem_01.png" loading="lazy"><figcaption>Ateliê Sueny Barros - Croquis - Foto: Beatriz Paz</figcaption></figure>
+
+<h3 class="block-title b3">O PROCESSO DE CRIAÇÃO</h3>
+<p>Para a estilista Sueny Barros, do Atelier Sueny Barros, a roupa precisa reunir diferentes dimensões, que vão além da aparência. Em suas criações, beleza, funcionalidade e identidade caminham juntas, como destaca:</p>
+<blockquote>“Quero que a roupa tenha beleza, funcionalidade e identidade, mas que também carregue um pouco daquilo que acredito e da maneira como enxergo o mundo.”<cite>Sueny Barros</cite></blockquote> 
+<p>O processo de transformação de uma referência cultural em uma peça começa muito antes do desenho. Primeiro, existe uma aproximação com aquilo que desperta o interesse do criador: uma pesquisa, uma investigação sobre a origem, o significado e os elementos que podem ser explorados.</p>
+<p>Não existe uma fórmula única para iniciar uma coleção. Uma criação pode surgir de uma inquietação pessoal, de uma lembrança ou simplesmente de algo que desperta curiosidade. No caso de Sueny, as referências muitas vezes encontram origem em suas próprias memórias. </p>
+<p>A partir da pesquisa e da aproximação com essas manifestações, a estilista desenvolve novas interpretações, transportando elementos da cultura popular para a moda contemporânea. É uma maneira de reconhecer o valor daquilo que está próximo, observando com mais atenção referências que, muitas vezes, fazem parte do cotidiano, mas não recebem o devido reconhecimento.</p>
+<p>A pesquisa, nesse processo, é fundamental para que a criação não fique restrita à aparência dos elementos utilizados. Compreender suas origens e significados permite estabelecer uma relação mais consciente com aquilo que está sendo representado.</p>
+<p>Fluidez, textura e atemporalidade são algumas das palavras que ajudam a definir o universo criativo de Sueny. Entre suas criações, destaca-se um kimono inspirado no muxarabi, elemento arquitetônico de estrutura geométrica e vazada, semelhante aos cobogós. A peça é construída a partir de um entrelace têxtil, formado por faixas de tecido que se cruzam e criam uma trama geométrica, deixando espaços vazios entre as tiras do material. O resultado é uma composição que remete à estrutura do muxarabi, conhecida por permitir a passagem de luz e ventilação, ao mesmo tempo em que proporciona privacidade e produz efeitos visuais. Na criação de Sueny, essa referência arquitetônica ganha uma nova interpretação no universo da moda, transformando-se em textura, movimento e identidade.</p>
+<p>A estilista também destaca a importância dos materiais e de uma construção consciente na identidade de sua marca:</p>
+<blockquote>“A tradução da essência da marca é tecidos naturais, construção consciente e um minimalismo que valoriza o tempo do fazer.”<cite>Sueny Barros</cite></blockquote>
+<figure class="foto-v"><img src="./img/DSC_1498 (2) (1).jpg" loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Kimono Muxarabi - Foto: @vitorcorreiaph</figcaption></figure>
+
+<h3 class="block-title b2">REFERÊNCIAS QUE GANHAM NOVAS FORMAS</h3>
+<p>A relação entre memória, território e criação também aparece na coleção <b>Nordeste Pioneiro</b>, de Sueny Barros. Unindo sua paixão pela arquitetura e pela moda, a estilista encontrou nas construções do interior pernambucano referências para desenvolver a coleção.</p>
+<p>As casas que fizeram parte de sua infância, em Condado, na Zona da Mata Norte do estado, serviram como inspiração para traduzir lembranças e elementos arquitetônicos em propostas de vestuário. Entre eles, está o cobogó, elemento presente em muitas construções em especifico em casa do interior, que permite a passagem de luz e ventilação por meio de suas formas vazadas.</p>
+<p>Na coleção, a referência arquitetônica ultrapassa sua função original e passa a integrar a construção estética das peças. O cobogó, elemento presente nas construções pernambucanas, especialmente nas casas do interior, aparece como inspiração para explorar formas geométricas, vazadas e jogos de luz e sombra. Essa referência ganha uma nova interpretação no vestuário, mostrando como elementos da arquitetura cotidiana podem ser ressignificados por meio da criação de moda.</p>
+<p>O trabalho com os tecidos também revela essa relação entre técnica e identidade. A utilização da xilogravura em formato de carimbo, por exemplo, permite transferir desenhos e referências visuais para o tecido cru, aproximando diferentes linguagens artísticas dentro do processo de criação.</p>
+<p>Para Sueny, uma peça precisa ir além do simples ato de vestir. A roupa também pode representar abrigo, aconchego, morada e personalidade. É uma linguagem que comunica aspectos de quem a veste e de quem a cria.</p>
+<p>Essa percepção também está presente na maneira como a marca compreende sua relação com o público:</p>
+<blockquote>“É transmitir essência, criar memórias e contar histórias através das nossas criações. Cada peça é um convite para olhar para dentro de si e ao seu redor, percebendo os detalhes por trás da roupa que você escolhe usar para contar sua própria história, conectando-se com uma proposta de vida mais significativa.”<cite>Sueny Barros</cite></blockquote>
+<figure class="foto-v"><img src="./img/suenybarros-tunicavaranda-03.JPG" loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Túnica Varanda Estampa Cobogó - Foto: @andersongeorge9</figcaption></figure>
+<p>A relação entre criação e memória não termina quando a peça fica pronta. Ela também pode continuar na experiência de quem a escolhe. </p>
+<p>Veja as criações em detalhe no <a href="#editorial">editorial fotográfico</a>.</p>
+
+<h3 class="block-title b4">DESAFIOS DE MERCADO</h3>
+<p>Se criar é transformar referências em novas possibilidades, fazer com que essas produções alcancem o público também representa um desafio. Apesar da singularidade e das características próprias da moda autoral, os estilistas precisam disputar espaço em um mercado marcado pela concorrência regional, nacional e internacional.</p>
+<p>Entre os principais obstáculos está a visibilidade. Em meio à expansão do fast fashion, modelo de produção de moda caracterizado pela fabricação rápida e em larga escala de roupas, que são inspiradas nas tendências de passarelas, com o objetivo de disponibilizá-las no mercado com pouco tempo e com preços acessíveis. Atrelado à velocidade do consumo impulsionado pela internet, as marcas autorais precisam encontrar maneiras de apresentar suas particularidades e comunicar o valor de suas criações. Mais do que competir por espaço, existe o desafio de mostrar ao público o que diferencia uma peça autoral, ou seja, sua identidade, o processo criativo, as referências culturais e a visão de mundo do estilista traduzida em cada criação.</p>
+<p>Nesse cenário, iniciativas públicas e privadas podem contribuir para ampliar as oportunidades de divulgação e comercialização. Em Pernambuco, a Loja de Moda Autoral de Pernambuco - MAPE, é um exemplo que funciona como uma vitrine permanente para os artistas. Segundo Betânia Pessoa, coordenadora da MAPE, a loja é considerada uma política pública pioneira em âmbito nacional. O acesso ao espaço acontece por meio de editais, pelos quais os profissionais podem apresentar suas propostas e pleitear a oportunidade de expor e comercializar suas criações na loja. </p>
+<p>Eventos ligados à economia criativa, como a Fenearte, desfiles e projetos voltados à moda autoral, além de lojas colaborativas e outros espaços de comercialização, funcionam como vitrines para esses profissionais.</p>
+<p>A presença digital também se tornou uma importante aliada dos estilistas. Redes sociais e plataformas on-line permitem apresentar coleções, compartilhar os processos de criação e construir uma relação mais próxima com os consumidores, funcionando como vitrines próprias para as marcas.</p>
+<p>Outro aspecto importante é compreender a sustentabilidade de acordo com a realidade e os objetivos de cada negócio. Para a moda autoral, pensar em uma produção consciente também envolve reconhecer os limites de crescimento, valorizar o tempo de produção e construir uma marca que consiga se manter sem abrir mão de sua identidade. </p>
+<figure class="foto-v"><img src="./img/alumefilmes_06.jpg" loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+
+<p>Para saber como essas criações chegam ao consumidor, assista ao vídeo <a href="#video">“Da criação ao consumo”</a>.</p>
+</article>
+</section>
+
+<section class="view" id="v-editorial" aria-label="Editorial fotográfico">
+<div class="wide">
+<h2>As referências vistas de perto</h2>
+<p style="max-width:90ch">Formas, texturas, materiais, cores e acabamentos das peças citadas na reportagem, fotografadas com os próprios artistas.</p>
+<div class="grid">
+<figure><img src="./img/IMG_3808.jpeg" alt="Carregando..." loading="lazy"><figcaption>Seu Maraca - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/IMG_3678.jpeg" alt="Carregando..." loading="lazy"><figcaption>Seu Maraca - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/IMG_3768.jpeg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Rafretá - Carnaval, Bandeira de Pernambuco - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/IMG_3781.jpeg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Rafretá - Carnaval, Bandeira de Pernambuco - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/IMG_3806.jpeg" alt="Carregando..." loading="lazy"><figcaption>Seu Maraca - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/IMG_4193.PNG" alt="Carregando..." loading="lazy"><figcaption>Seu Maraca - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/IMG_4188.PNG" alt="Carregando..." loading="lazy"><figcaption>Ateliê Rafretá - Coleção Tapirurama, Flor de Lenny's - Foto: Beatriz paz</figcaption></figure>
+<figure><img src="./img/colagem_01.png" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Croquis - Foto: Beatriz Paz</figcaption></figure>
+<figure><img src="./img/alumefilmes_01.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_02.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_03.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_04.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_05.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_06.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_07.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_08.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_09.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_10.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_11.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_12.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_13.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/alumefilmes_14.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Tempos de Folguedo, Inspirado no Cavalo Marinho - Foto: @alumefilmes</figcaption></figure>
+<figure><img src="./img/DSC_1087.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/DSC_1104.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/DSC_1113.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/DSC_1142.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/DSC_1238 (3).jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Kimono Cobogó - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/DSC_1400 (1).jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Túnica Varanda - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/DSC_1498 (2) (1).jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Kimono Muxarabi - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/IMG_5438.JPG" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Blusa Raizes - Foto: @andersongeorge9</figcaption></figure>
+<figure><img src="./img/IMG_5675.JPG" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Blusa Taipa - Foto: @andersongeorge9</figcaption></figure>
+<figure><img src="./img/suenybarros-kimonomuxarabi-02.jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Kimono Muxarabi - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/suenybarros-kimonomuxarabi-15 - Copia (2).jpg" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Kimono Muxarabi - Foto: @vitorcorreiaph</figcaption></figure>
+<figure><img src="./img/suenybarros-tunicavaranda-02.JPG" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Túnica Varanda Estampa Cobogó - Foto: @andersongeorge9</figcaption></figure>
+<figure><img src="./img/suenybarros-tunicavaranda-03.JPG" alt="Carregando..." loading="lazy"><figcaption>Ateliê Sueny Barros - Coleção Nordeste Perene, Túnica Varanda Estampa Cobogó - Foto: @andersongeorge9</figcaption></figure>
+
+</div>
+<p style="margin-top:40px"><a class="btn" href="#reportagem">Voltar à reportagem</a></p>
+</div>
+</section>
+
+<section class="view" id="v-video" aria-label="Vídeo">
+<div class="wrap">
+<h2>Da criação ao consumo</h2>
+<p>Depois de conhecer como os designers transformam referências culturais em peças únicas, vamos descobrir como essas criações chegam ao consumidor final, a partir da MAPE.</p>
+<div class="video-frame"><iframe src="https://drive.google.com/file/d/1slEWX9Syj_OMgSqKEt2WGl03mHHiyFnN/preview" title="Da criação ao consumo, vídeo do projeto Tecendo Histórias" allow="autoplay; fullscreen" allowfullscreen loading="lazy"></iframe></div>
+<p style="font-family:var(--sans);font-size:.9rem;color:var(--muted)">O vídeo não carregou? <a href="https://drive.google.com/file/d/1slEWX9Syj_OMgSqKEt2WGl03mHHiyFnN/view" target="_blank" rel="noopener">Abra no Google Drive</a>.</p>
+<h3>O que você vai ver</h3>
+<ul class="scenes">
+<li><b>Abertura</b>Detalhes de peças, tecidos e estampas, e o ambiente da loja.</li>
+<li><b>A MAPE e a moda autoral</b>Fachada, peças expostas e entrevista sobre curadoria e valorização dos artistas.</li>
+<li><b>A experiência de consumo</b>Depoimento de uma consumidora ou de um consumidor sobre o que pesa na escolha de uma peça autoral.</li>
+<li><b>Os desafios</b>Etiquetas, araras e a pergunta sobre como o público pode reconhecer o valor da criação local.</li>
+<li><b>Encerramento</b>A valorização da produção autoral pernambucana.</li>
+</ul>
+<p><a class="btn" href="#reportagem">Ler a reportagem completa</a></p>
+</div>
+</section>
+
+<section class="view" id="v-sobre-projeto" aria-label="Sobre o projeto">
+<div class="wrap">
+<h2>Pesquisa, Metodologia e Créditos</h2>
+<p>O Tecendo Histórias é uma plataforma multimídia que reúne reportagem em texto, editorial fotográfico e conteúdo audiovisual, ligados por hiperlinks. Ele investiga como designers pernambucanos reinterpretam elementos da cultura regional na moda autoral contemporânea, ressignificando símbolos, memórias e tradições sem recorrer a representações estereotipadas.</p>
+<h3>Como foi feito?</h3>
+<p>O trabalho foi desenvolvido por meio de pesquisa qualitativa, bibliográfica e documental sobre moda autoral e identidade cultural pernambucana. A metodologia incluiu entrevistas com designers e representantes da MAPE, além de pesquisa de campo, produção fotográfica e gravação de vídeo. A fundamentação teórica reúne autores como Roland Barthes, Stuart Hall, Néstor García Canclini e Henry Jenkins, abordando moda como linguagem, identidade cultural e narrativa transmídia.</p>
+<h3>Créditos</h3>
+<p>Reportagem: Beatriz Paz</p>
+<p>Fotografia: Beatriz Paz, alumefilmes, vitorcorreiaph, andersongeorge9</p>
+<p>Plataforma Site: Mikael Lucas</p>
+<p>Video: Roteiro e gravação - Beatriz Paz; Edição - Beatriz Paz e João Pedro Lima </p>
+<p>Modelos Fotos Beatriz: Ewelin Melo, Dannilo Duarte, Lara Shoffya</p>
+<p>Orientação: Henrique Tenorio</p>
+
+</div>
+</section>
+
+<section class="view" id="v-sobre-autora" aria-label="Sobre a autora">
+<div class="wrap">
+<h2>Beatriz Paz</h2>
+<img src="./img/foto_autora01.jpeg" alt="Retrato de Beatriz Paz" style="width:100%;max-width:320px;aspect-ratio:1;object-fit:cover;object-position:center 20%;display:block;margin-bottom:24px"><p>Estudante do curso de Comunicação Social - Jornalismo do Centro Universitário Maurício de Nassau (UNINASSAU), com conclusão para 2026.2. É responsável pela pesquisa, produção e desenvolvimento do Tecendo Histórias, projeto apresentado como Trabalho de Conclusão de Curso (TCC), que aborda a moda autoral contemporânea e a identidade cultural pernambucana.</p>
+<p><b>Instituição:</b> Centro Universitário Maurício Nassau - UNINASSAU</p>
+<p><b>Curso:</b> Comunicação Social - Jornalismo</p>
+<p><b>Ano:</b> 2026.2</p>
+<p><b>Contato:</b> [@beatrliz]</p>
+</div>
+</section>
+
+</main>
+<div class="ft">Tecendo Histórias · Trabalho De Conclusão De Curso Em Jornalismo · Beatriz Paz</div>
+
+<script>
+(function(){
+var ids=['inicio','reportagem','editorial','video','sobre-projeto','sobre-autora'];
+function show(){
+var h=(location.hash||'#inicio').slice(1);
+if(ids.indexOf(h)<0)h='inicio';
+ids.forEach(function(i){document.getElementById('v-'+i).classList.toggle('on',i===h)});
+document.querySelectorAll('nav a.l').forEach(function(a){
+if(a.dataset.v===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
+window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',show);show();
+var size=100;
+function set(d){size=Math.max(85,Math.min(150,size+d));document.body.style.fontSize=(1.125*size/100)+'rem'}
+document.getElementById('aMais').onclick=function(){set(10)};
+document.getElementById('aMenos').onclick=function(){set(-10)};
+})();
+</script>
+</body>
+</html>
